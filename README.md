@@ -2,13 +2,19 @@
 
 APK Android do BackRust (100% Rust, sem Java/DEX). O codigo-fonte esta num repositorio privado.
 
-## BackRust 0.3.0 (atual)
+## BackRust 0.3.1 (atual)
 
-- Download direto: `backrust-0.3.0-release.apk` (neste repositorio)
+- Download direto: `backrust-0.3.1-release.apk` (neste repositorio)
 - ABIs: arm64-v8a + x86_64 (`libmain.so`)
 - minSdk 26 (Android 8.0+), targetSdk 36
 - Assinado com keystore de desenvolvimento (APK Signature Scheme v2)
-- SHA-256: `A469018E6ACFDBE8EAF811568AC2F955362C2C06A925A6EE8A91C6BBDC60B6F6`
+- SHA-256: `15D50454CBE12D5EF6D7D69203152921A770738B3354E7F5B9D7E4AC94ABCCA0`
+
+Novidades 0.3.1:
+- Correcao do alinhamento de equity e marcadores de trades em backtests com mais de 5000 velas (quando o backend envia apenas a cauda de candles): o relatorio e alinhado a cauda correta e trades fora da janela deixam de ser desenhados na primeira vela.
+- Botao `100` disponivel a partir de 101 velas (antes so a partir de 201) e testes headless reais dos botoes do chart.
+- Dados sinteticos realistas: em vez do zigzag de 600 velas com volume constante, o servidor gera 20 000 velas de 1 minuto com volatilidade estocastica, regimes bull/bear/lateral, saltos raros, wicks e volumes variaveis (grafico com aspeto de mercado real; o chart mostra a cauda de 5000 velas).
+- Inclui tudo de 0.3.0.
 
 Novidades 0.3.0 (grafico completo):
 - **Eixos de preco e tempo**: escala de preco a direita, eixo temporal em baixo com datas/horas (HH:MM:SS, HH:MM ou dd/MM conforme o intervalo), ticks redondos e grelha. Fuso **UTC** por omissao com botao para **Hora local** do telemovel (persistido).
@@ -19,7 +25,7 @@ Novidades 0.3.0 (grafico completo):
 - Inclui tudo o que veio em 0.2.9/0.2.8/0.2.7/0.2.6 (emparelhamento de dispositivo sem token, auto-connect a Fly, layout mobile, estrategias v2, grid, prompt deterministico, 19 presets).
 - Requer backend 0.2.9+ em `https://backrust-api.fly.dev`.
 
-## Utilizacao com Fly (0.3.0)
+## Utilizacao com Fly (0.3.x)
 
 1. No PC, com `flyctl` autenticado, gerar um codigo de emparelhamento:
    `fly ssh console --app backrust-api -C "/usr/local/bin/backrust device code --state-dir /data"`
@@ -29,6 +35,7 @@ Novidades 0.3.0 (grafico completo):
 
 ## Versoes anteriores
 
+- `backrust-0.3.0-release.apk` - SHA-256 `A469018E6ACFDBE8EAF811568AC2F955362C2C06A925A6EE8A91C6BBDC60B6F6` (grafico completo: eixos preco/tempo, crosshair OHLCV, volume, equity, trades, zoom/pan)
 - `backrust-0.2.9-release.apk` - SHA-256 `8976FB20808E50781DB3E44D1C39A2AAA803F893450DB1D6CF24E803B7BA1518` (emparelhamento de dispositivo + auto-connect sem token)
 - `backrust-0.2.8-release.apk` - SHA-256 `D47B9A40C08BA49335CC93A6D52B5FDED40B1F9603A1695F205AE475C763C297` (layout mobile; ainda usa campo Token/Colar)
 - `backrust-0.2.7-release.apk` - SHA-256 `F78D80F68747090167D3FC597B44C128BC03F69C40B350226037DA91A4FF2E17`
