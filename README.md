@@ -2,41 +2,32 @@
 
 APK Android do BackRust (100% Rust, sem Java/DEX). O codigo-fonte esta num repositorio privado.
 
-## BackRust 0.2.8 (atual)
+## BackRust 0.2.9 (atual)
 
-- Download direto: `backrust-0.2.8-release.apk` (neste repositorio)
+- Download direto: `backrust-0.2.9-release.apk` (neste repositorio)
 - ABIs: arm64-v8a + x86_64 (`libmain.so`)
 - minSdk 26 (Android 8.0+), targetSdk 36
 - Assinado com keystore de desenvolvimento (APK Signature Scheme v2)
-- SHA-256: `D47B9A40C08BA49335CC93A6D52B5FDED40B1F9603A1695F205AE475C763C297`
+- SHA-256: `8976FB20808E50781DB3E44D1C39A2AAA803F893450DB1D6CF24E803B7BA1518`
 
-Novidades 0.2.8:
-- Fix layout mobile em ecras de 320–411 pt: o separador **Estrateg.**, o botao **Colar** do token, o botao **Enviar** (upload por caminho) e os botoes Upload CSV/stream/Atualizar deixam de ficar cortados no bordo direito; botoes e campos passam a usar a largura real do ecra.
-- Inclui tudo o que veio em 0.2.7 e 0.2.6 (ver abaixo).
+Novidades 0.2.9:
+- **Sem token na app**: a release liga-se sozinha a `https://backrust-api.fly.dev` e nao tem campos de Gateway/Token/TLS/Atalhos.
+- **Emparelhamento unico por dispositivo**: no 1.º arranque aparece o ecra `Emparelhar dispositivo`; inserir o codigo de 8 digitos gerado no servidor (admin, `backrust device code --state-dir /data`, uso unico, expira em 5 min). A app recebe um token de dispositivo (guardado so como hash no servidor e em `files/auth.json` privado da app) e liga-se automaticamente nos arranques seguintes.
+- **Auto-connect e revogacao**: liga sozinha em cold start, com retry/backoff (2-15 s) quando offline; se o dispositivo for revogado no servidor (`backrust device revoke`), volta ao ecra de pareamento em ~2 s.
+- Inclui tudo o que veio em 0.2.8/0.2.7/0.2.6 (layout mobile, estrategias v2, grid, prompt deterministico, 19 presets).
+- Requer backend 0.2.9+ em `https://backrust-api.fly.dev` (o APK 0.2.8 continua a funcionar com `API_TOKEN` no campo Token).
 
-Novidades 0.2.7:
-- Fix: barra de 5 separadores cabe no ecra — o separador **Estrateg.** fica visivel e clicavel em telemoveis de 411 pt.
+## Utilizacao com Fly (0.2.9)
 
-Novidades 0.2.6:
-- Novo separador **Estrateg.** com sub-separadores **Guardadas / Manual / Grid / Presets / Prompt**.
-- Editor manual v2: modos `todas (E)`/`qualquer (OU)`, short explicito (`allow_short`), comparacao entre dois indicadores (`compare`), parametros e outputs do catalogo, condicoes contra nivel.
-- Grid: qty por nivel, passo %, niveis abaixo/acima, take-profit e limite de posicao.
-- Estrategias guardadas no servidor (`SaveStrategy`/`ListStrategies`/`DeleteStrategy`): sincronizacao automatica ao Ligar, Guardar/Atualizar/Carregar/Apagar, confirmacao antes de descartar alteracoes.
-- Prompt deterministico PT/EN (local, sem rede) com botao **Colar texto**: ex. `RSI 14 abaixo de 30 compra; acima de 70 vende`, `compra quando EMA 9 cruza acima de EMA 21 e vende quando EMA 9 cruza abaixo de EMA 21`, `grid passo 1% 3 niveis abaixo 2 niveis acima qty 0.1 TP 1`. Mostra avisos e carrega o rascunho no editor.
-- Os 19 presets continuam disponiveis e carregam editaveis no editor manual.
-- Requer backend 0.2.6+ (RPCs de estrategias e motor v2) em `https://backrust-api.fly.dev`.
-
-## Utilizacao com Fly
-
-1. Tocar no atalho **Fly** (Gateway `https://backrust-api.fly.dev`, TLS dir vazio).
-2. Copiar o `API_TOKEN` para o clipboard e tocar em **Colar** no campo Token.
-3. Tocar em **Ligar** -> verde `Ligado a https://backrust-api.fly.dev (gRPC puro - auth bearer)`.
+1. No PC, com `flyctl` autenticado, gerar um codigo de emparelhamento:
+   `fly ssh console --app backrust-api -C "/usr/local/bin/backrust device code --state-dir /data"`
+2. Abrir a app, inserir o codigo de 8 digitos em **Emparelhar dispositivo** e tocar em **Emparelhar**.
+3. A app fica `Ligado` e liga-se sozinha a Fly nos arranques seguintes. Para revogar um dispositivo: `fly ssh console --app backrust-api -C "/usr/local/bin/backrust device list --state-dir /data"` e `... device revoke <id> --state-dir /data`.
 4. Estrategia: separador **Estrateg.** para criar/editar/guardar (Manual/Grid/Prompt) ou escolher um preset no topo; CSV: `Sintetico (600 velas)` ou `import.csv` -> **Submeter** -> Jobs.
-
-Nota: o botao **Colar** le o clipboard do Android; copiar texto de outra app (ex.: gestor de passwords/email) para o clipboard e tocar em Colar.
 
 ## Versoes anteriores
 
+- `backrust-0.2.8-release.apk` - SHA-256 `D47B9A40C08BA49335CC93A6D52B5FDED40B1F9603A1695F205AE475C763C297` (layout mobile; ainda usa campo Token/Colar)
 - `backrust-0.2.7-release.apk` - SHA-256 `F78D80F68747090167D3FC597B44C128BC03F69C40B350226037DA91A4FF2E17`
 - `backrust-0.2.6-release.apk` - SHA-256 `28268A5D68E3688571BBE22CF4BE74162E6BC773B36594D2D0F533D7DACD06DC`
 - `backrust-0.2.5-release.apk` - SHA-256 `0F51C25D9801B22152C98D4480653289A11A277CADE3930572DA22683E1927DE`
