@@ -2,31 +2,34 @@
 
 APK Android do BackRust (100% Rust, sem Java/DEX). O codigo-fonte esta num repositorio privado.
 
-## BackRust 0.2.9 (atual)
+## BackRust 0.3.0 (atual)
 
-- Download direto: `backrust-0.2.9-release.apk` (neste repositorio)
+- Download direto: `backrust-0.3.0-release.apk` (neste repositorio)
 - ABIs: arm64-v8a + x86_64 (`libmain.so`)
 - minSdk 26 (Android 8.0+), targetSdk 36
 - Assinado com keystore de desenvolvimento (APK Signature Scheme v2)
-- SHA-256: `8976FB20808E50781DB3E44D1C39A2AAA803F893450DB1D6CF24E803B7BA1518`
+- SHA-256: `A469018E6ACFDBE8EAF811568AC2F955362C2C06A925A6EE8A91C6BBDC60B6F6`
 
-Novidades 0.2.9:
-- **Sem token na app**: a release liga-se sozinha a `https://backrust-api.fly.dev` e nao tem campos de Gateway/Token/TLS/Atalhos.
-- **Emparelhamento unico por dispositivo**: no 1.º arranque aparece o ecra `Emparelhar dispositivo`; inserir o codigo de 8 digitos gerado no servidor (admin, `backrust device code --state-dir /data`, uso unico, expira em 5 min). A app recebe um token de dispositivo (guardado so como hash no servidor e em `files/auth.json` privado da app) e liga-se automaticamente nos arranques seguintes.
-- **Auto-connect e revogacao**: liga sozinha em cold start, com retry/backoff (2-15 s) quando offline; se o dispositivo for revogado no servidor (`backrust device revoke`), volta ao ecra de pareamento em ~2 s.
-- Inclui tudo o que veio em 0.2.8/0.2.7/0.2.6 (layout mobile, estrategias v2, grid, prompt deterministico, 19 presets).
-- Requer backend 0.2.9+ em `https://backrust-api.fly.dev` (o APK 0.2.8 continua a funcionar com `API_TOKEN` no campo Token).
+Novidades 0.3.0 (grafico completo):
+- **Eixos de preco e tempo**: escala de preco a direita, eixo temporal em baixo com datas/horas (HH:MM:SS, HH:MM ou dd/MM conforme o intervalo), ticks redondos e grelha. Fuso **UTC** por omissao com botao para **Hora local** do telemovel (persistido).
+- **Crosshair e legenda OHLCV**: tap fixa/move o crosshair; long-press ativa-o e arrastar move-o; duplo-toque repoe. Mostra linhas tracejadas, badge de preco no eixo, badge de data/hora e legenda com O/H/L/C, variacao % e volume (e o trade quando a vela tem trade).
+- **Zoom e pan**: pinch com 2 dedos (ancorado no midpoint), drag horizontal, botoes `-` `+` `<` `>` `Ajustar` e atalhos `50`/`100` barras; duplo clique/toque repoe. No modo `Gestos: pagina` (omissao) o drag vertical no grafico continua a rolar a pagina; `Gestos: fixos` faz o grafico capturar todos os toques.
+- **Volume**, **equity alinhada ao tempo** (baseline + preenchimento ganho/perda), **marcadores de trades** (setas de compra/venda nas velas) e **linha/badge da ultima cotacao**.
+- Toggles `Volume`, `Trades` e `UTC`/`Hora local` persistem no `ui.json`.
+- Inclui tudo o que veio em 0.2.9/0.2.8/0.2.7/0.2.6 (emparelhamento de dispositivo sem token, auto-connect a Fly, layout mobile, estrategias v2, grid, prompt deterministico, 19 presets).
+- Requer backend 0.2.9+ em `https://backrust-api.fly.dev`.
 
-## Utilizacao com Fly (0.2.9)
+## Utilizacao com Fly (0.3.0)
 
 1. No PC, com `flyctl` autenticado, gerar um codigo de emparelhamento:
    `fly ssh console --app backrust-api -C "/usr/local/bin/backrust device code --state-dir /data"`
 2. Abrir a app, inserir o codigo de 8 digitos em **Emparelhar dispositivo** e tocar em **Emparelhar**.
 3. A app fica `Ligado` e liga-se sozinha a Fly nos arranques seguintes. Para revogar um dispositivo: `fly ssh console --app backrust-api -C "/usr/local/bin/backrust device list --state-dir /data"` e `... device revoke <id> --state-dir /data`.
-4. Estrategia: separador **Estrateg.** para criar/editar/guardar (Manual/Grid/Prompt) ou escolher um preset no topo; CSV: `Sintetico (600 velas)` ou `import.csv` -> **Submeter** -> Jobs.
+4. Estrategia: separador **Estrateg.** para criar/editar/guardar (Manual/Grid/Prompt) ou escolher um preset no topo; CSV: `Sintetico (600 velas)` ou `import.csv` -> **Submeter** -> Jobs -> tocar no job -> Chart.
 
 ## Versoes anteriores
 
+- `backrust-0.2.9-release.apk` - SHA-256 `8976FB20808E50781DB3E44D1C39A2AAA803F893450DB1D6CF24E803B7BA1518` (emparelhamento de dispositivo + auto-connect sem token)
 - `backrust-0.2.8-release.apk` - SHA-256 `D47B9A40C08BA49335CC93A6D52B5FDED40B1F9603A1695F205AE475C763C297` (layout mobile; ainda usa campo Token/Colar)
 - `backrust-0.2.7-release.apk` - SHA-256 `F78D80F68747090167D3FC597B44C128BC03F69C40B350226037DA91A4FF2E17`
 - `backrust-0.2.6-release.apk` - SHA-256 `28268A5D68E3688571BBE22CF4BE74162E6BC773B36594D2D0F533D7DACD06DC`
