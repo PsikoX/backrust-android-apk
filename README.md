@@ -2,13 +2,21 @@
 
 APK Android do BackRust (100% Rust, sem Java/DEX). O codigo-fonte esta num repositorio privado.
 
-## BackRust 0.3.2 (atual)
+## BackRust 0.3.3 (atual)
 
-- Download direto: `backrust-0.3.2-release.apk` (neste repositorio)
+- Download direto: `backrust-0.3.3-release.apk` (neste repositorio)
 - ABIs: arm64-v8a + x86_64 (`libmain.so`)
 - minSdk 26 (Android 8.0+), targetSdk 36
 - Assinado com keystore de desenvolvimento (APK Signature Scheme v2)
-- SHA-256: `38A5889847B973857535192CB85DFEA8B2B9C4A425DE46C13E83C00BEE52B3A1`
+- SHA-256: `7EE1247166E2D2DE3CE12422FD9AE1E64FCC02309D7EBBD0013D1C75630356A8`
+
+Novidades 0.3.3:
+- **Playbook no editor**: modo G1/G2/G3, passo, TP, N, recentragem G7 R/K, espacamento geometrico % ou ATR G8, TP por lote ou pela media G5, grelha infinita/trailing G6, piramide G9, time stop G10, filtro EMA G11, modo M1 "Ressalto" G15 marcado experimental/nao validado, fee/leverage/cash/slippage.
+- **19 presets do catalogo** com defaults (sem parametros afinados pela amostra); o editor aplica todos os campos e faz reset da escala.
+- **Replay animado no detalhe do job** (kind `grid_playbook`, journal ligado): Play/Pause, step, velocidades 5/20/60/300 b/s, seguir ultimo, slider (seek), proximo fill/recenter, painel (barra/tempo, close, posicao, media, equity, PnL, fees, fills, trades, recenters, ultima acao) e overlay no grafico (ordens working, TP reduce-only, stop, ancora, range G7, fills e recentragens).
+- **Ecra inteiro 16:9**: no Android roda para paisagem (SENSOR_LANDSCAPE + immersive/insets controller, ecra ligado), esconde as barras do sistema e desenha o grafico em 16:9 centrado; sai por `Sair`, Escape ou fim do replay.
+- Requer backend re-deployado em conjunto (o `WireReport` ganhou `journal_json` e o runner tem o novo `kind`); com backend antigo a Playbook nao aparece.
+- Inclui tudo de 0.3.2 e anteriores.
 
 Novidades 0.3.2:
 - **Presets negociaveis no sintetico**: o `qty` por omissao dos presets passou de `1.0` para `0.01` — a preco ~42k e com cash inicial 10k, `qty 1.0` excedia a margem e todas as ordens eram rejeitadas (0 trades). O preset RSI passa a fazer trades e o E2E valida `trades > 0` e 0 ordens rejeitadas.
@@ -41,6 +49,7 @@ Novidades 0.3.0 (grafico completo):
 
 ## Versoes anteriores
 
+- `backrust-0.3.2-release.apk` - SHA-256 `38A5889847B973857535192CB85DFEA8B2B9C4A425DE46C13E83C00BEE52B3A1` (presets/manual qty 0.01, sintetico realista 20k, grid sem ordens marketaveis)
 - `backrust-0.3.1-release.apk` - SHA-256 `15D50454CBE12D5EF6D7D69203152921A770738B3354E7F5B9D7E4AC94ABCCA0` (chart completo 0.3.0 + fix equity/trades >5000 velas, botao 100, sintetico realista 20k)
 - `backrust-0.3.0-release.apk` - SHA-256 `A469018E6ACFDBE8EAF811568AC2F955362C2C06A925A6EE8A91C6BBDC60B6F6` (grafico completo: eixos preco/tempo, crosshair OHLCV, volume, equity, trades, zoom/pan)
 - `backrust-0.2.9-release.apk` - SHA-256 `8976FB20808E50781DB3E44D1C39A2AAA803F893450DB1D6CF24E803B7BA1518` (emparelhamento de dispositivo + auto-connect sem token)
